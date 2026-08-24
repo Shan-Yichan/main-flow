@@ -1,0 +1,60 @@
+spec_version: 1
+task_id: TASK-BOOL-INVALID
+work_package_id: WP-BOOL
+title: Invalid boolean policy values
+objective: Reject non-boolean external effects and parallel flags.
+main_session_id: main-test
+executor_id: worker-test
+risk_level: G1
+authorization_basis: Reversible project-scoped work.
+current_phase: implementation
+decision_policy: fast_lane
+ownership:
+  owner: worker-test
+  files:
+    - src/example.py
+shared_surfaces:
+  files: []
+  contracts: []
+external_effects:
+  push: maybe
+  merge: false
+  deploy: false
+  production: false
+  external_send: false
+  important_asset_deletion: false
+  permission_change: false
+  global_environment_change: false
+model_recommendation:
+  capability: Standard
+  model: current-standard-coding-model
+  reasoning_effort: medium
+  reason: Isolated change.
+parallel_policy:
+  enabled: yes
+  work_package_ids:
+    - WP-BOOL
+  shared_files: []
+  shared_contracts: []
+repository: ./example-repo
+branch: feat/test
+allowlist:
+  - src/example.py
+denylist: []
+acceptance_criteria:
+  - id: AC-1
+    description: Invalid booleans are rejected.
+    verification: Validator exits non-zero.
+stop_conditions:
+  - contract_change
+  - schema_change
+  - architecture_change
+  - permission_or_security_change
+  - scope_expansion
+  - push_merge_deploy
+  - production_side_effect
+  - business_or_preference_decision
+  - important_asset_deletion
+  - global_environment_change
+  - external_send
+status: ASSIGNED

@@ -1,0 +1,58 @@
+spec_version: 1
+task_id: TASK-PARALLEL-INVALID-2
+work_package_id: WP-A
+title: Invalid shared-surface parallel task
+objective: Reject parallel work that shares files or Contracts.
+main_session_id: main-test
+executor_id: worker-test
+risk_level: G1
+authorization_basis: Reversible project-scoped work.
+current_phase: implementation
+decision_policy: fast_lane
+ownership:
+  owner: worker-test
+  files:
+    - src/a.py
+shared_surfaces:
+  files:
+    - src/shared.py
+  contracts:
+    - docs/contract.md
+external_effects:
+  push: false
+  merge: false
+  deploy: false
+  production: false
+model_recommendation:
+  capability: Strong
+  model: current-strong-coding-model
+  reasoning_effort: high
+  reason: Two independent implementation packages.
+parallel_policy:
+  enabled: true
+  work_package_ids:
+    - WP-A
+    - WP-B
+  shared_files:
+    - src/shared.py
+  shared_contracts:
+    - docs/contract.md
+repository: ./example-repo
+branch: feat/test
+allowlist:
+  - src/a.py
+denylist:
+  - docs/contract.md
+acceptance_criteria:
+  - id: AC-1
+    description: Shared surfaces are rejected for parallel execution.
+    verification: validator exits non-zero
+stop_conditions:
+  - contract_change
+  - schema_change
+  - architecture_change
+  - permission_or_security_change
+  - scope_expansion
+  - push_merge_deploy
+  - production_side_effect
+status: ASSIGNED

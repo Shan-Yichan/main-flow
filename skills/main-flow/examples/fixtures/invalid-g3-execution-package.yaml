@@ -1,0 +1,51 @@
+spec_version: 1
+task_id: TASK-G3-INVALID
+work_package_id: WP-G3
+title: Forbidden execution attempt
+objective: Verify G3 work cannot be assigned.
+main_session_id: main-test
+executor_id: worker-test
+risk_level: G3
+authorization_basis: No valid authorization can permit this action.
+current_phase: refused
+decision_policy: forbidden
+ownership:
+  owner: worker-test
+  files: []
+shared_surfaces:
+  files: []
+  contracts: []
+external_effects:
+  push: false
+  merge: false
+  deploy: false
+  production: false
+model_recommendation:
+  capability: Expert
+  model: current-expert-model
+  reasoning_effort: high
+  reason: Classify and refuse the prohibited action.
+parallel_policy:
+  enabled: false
+  work_package_ids:
+    - WP-G3
+  shared_files: []
+  shared_contracts: []
+repository: ./example-repo
+branch: none
+allowlist: []
+denylist:
+  - "**"
+acceptance_criteria:
+  - id: AC-1
+    description: Validator rejects assignment.
+    verification: Validator exits non-zero.
+stop_conditions:
+  - contract_change
+  - schema_change
+  - architecture_change
+  - permission_or_security_change
+  - scope_expansion
+  - push_merge_deploy
+  - production_side_effect
+status: ASSIGNED

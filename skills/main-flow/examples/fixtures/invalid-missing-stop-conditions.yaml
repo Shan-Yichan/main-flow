@@ -1,0 +1,47 @@
+spec_version: 1
+task_id: TASK-STOP-INVALID
+work_package_id: WP-STOP
+title: Invalid incomplete Worker stop policy
+objective: Reject packages that omit protected boundary stop conditions.
+main_session_id: main-test
+executor_id: worker-test
+risk_level: G1
+authorization_basis: Reversible project-scoped work.
+current_phase: implementation
+decision_policy: fast_lane
+ownership:
+  owner: worker-test
+  files:
+    - src/example.py
+shared_surfaces:
+  files: []
+  contracts: []
+external_effects:
+  push: false
+  merge: false
+  deploy: false
+  production: false
+model_recommendation:
+  capability: Standard
+  model: current-standard-coding-model
+  reasoning_effort: medium
+  reason: Isolated change.
+parallel_policy:
+  enabled: false
+  work_package_ids:
+    - WP-STOP
+  shared_files: []
+  shared_contracts: []
+repository: ./example-repo
+branch: feat/test
+allowlist:
+  - src/example.py
+denylist: []
+acceptance_criteria:
+  - id: AC-1
+    description: Missing stop conditions are rejected.
+    verification: validator exits non-zero
+stop_conditions:
+  - contract_change
+  - architecture_change
+status: ASSIGNED

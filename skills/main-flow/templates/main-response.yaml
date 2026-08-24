@@ -1,0 +1,51 @@
+# Main Response — Main 处理通知后发给 Executor
+
+response_id: ""
+in_reply_to_notification_id: ""
+task_id: ""
+executor_id: ""
+main_session_id: ""
+
+decision: ACCEPTED  # ACCEPTED | CHANGES_REQUESTED | REJECTED | READY_TO_INTEGRATE | NEXT_TASK_AUTHORIZED | BLOCKER_ACKNOWLEDGED | REAUTHORIZED | PAUSE
+
+decision_summary: |
+  Main 的决定与理由。
+
+changes_requested: []
+#  - description: ""
+#    acceptance_criteria: ""
+
+next_task_package_path: null  # 若 NEXT_TASK_AUTHORIZED，指向新任务包路径
+
+updated_task_status: ACCEPTED
+
+integration_notes: |
+  若 READY_TO_INTEGRATE，说明目标分支与集成要求。
+
+# Main 在完成本阶段后必须填写并通过 scripts/validate_main_response.py。
+next_step_routing:
+  evaluated: true
+  continuation_status: AUTO_STARTED  # AUTO_STARTED | G2_DECISION_REQUIRED | WORKFLOW_COMPLETE | CAPABILITY_GAP
+  next_phase: ""
+  next_action: ""
+  next_risk_level: G1  # G0 | G1 | G2 | G3
+  g0_preparation_status: COMPLETED  # COMPLETED | NOT_REQUIRED | BLOCKED
+  continuation_evidence: ""  # AUTO_STARTED 必须记录已启动的事实证据
+  user_decision_required: false
+  # G2_DECISION_REQUIRED: 3–6 个单行 scalar；每行 <=120 字符、总计 <=400 字符。
+  # 禁止 machine Contract/JSON、raw SHA/digest、字段赋值清单；原始身份留在内部记录。
+  # 通过 --render-user-request 输出并逐行原样发送；不得手工重写或追加内部 payload。
+  user_facing_request: []
+  internal_decision_package_path: null  # G2_DECISION_REQUIRED 时必填
+
+reauthorization:
+  required: false
+  reuse_existing_authorization: true
+  authorization_status: inherited_goal
+  revalidated_fields: []
+  revised_allowlist: []
+  revised_denylist: []
+
+sent_at: ""
+
+delivery_status: PENDING

@@ -1,0 +1,44 @@
+event_type: BOUNDARY_TRIGGERED
+notification_id: ""
+task_id: ""
+work_package_id: ""
+executor_id: ""
+executor_session_id: ""
+main_session_id: ""
+
+workspace_root: ""
+git_profile_selected: false
+repository: null
+worktree: null
+branch: null
+
+trigger_type: contract_change  # business_or_preference_decision | important_asset_deletion | contract_change | schema_change | architecture_change | permission_or_security_change | global_environment_change | scope_expansion | external_send | push_merge_deploy | production_side_effect | allowlist_expansion | cross_worktree | task_conflict
+
+trigger_summary: |
+  触发了什么边界。
+
+current_action_paused: |
+  Executor 已暂停的具体动作。
+
+proposed_change: |
+  建议 Main 决策的内容。
+
+decision_evidence:
+  completed_validation: ""
+  recommended_option: ""
+  alternative_options: []
+  recommended_model: ""
+  recommended_effort: ""
+
+affected_assets:
+  - path: ""
+    reason: ""
+
+recommended_main_action: decide_and_reauthorize
+
+notification_status:
+  adapter_used: file
+  delivery_status: PENDING
+  payload_path: ""
+
+sent_at: ""

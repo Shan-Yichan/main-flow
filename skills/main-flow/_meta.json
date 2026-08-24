@@ -1,0 +1,16 @@
+{
+  "name": "main-flow",
+  "version": "1.0.0",
+  "spec_version": 1,
+  "scope": "experimental",
+  "status": "stable",
+  "license": "Apache-2.0",
+  "portable": true,
+  "discovery": ["agents", "codex"],
+  "created_for": "Risk-routed Main and Worker collaboration with validated task packages, deterministic parallel boundaries, terminal callbacks, and multi-agent adapters.",
+  "requires": {
+    "python": ">=3.10"
+  },
+  "maintenance": "references/maintenance.md",
+  "aliases": ["main-executor-collaboration"]
+}

@@ -1,0 +1,39 @@
+event_type: READY_FOR_NEXT_TASK
+notification_id: ""
+task_id: ""
+work_package_id: ""
+executor_id: ""
+executor_session_id: ""
+main_session_id: ""
+
+workspace_root: ""
+git_profile_selected: false
+repository: null
+worktree: null
+branch: null
+commit: null
+
+completed_task_id: ""
+next_task_id: ""
+next_task_title: ""
+
+continuous_execution_scope:
+  enabled: true
+  still_valid: true
+  pause_reason: null
+
+needs_main_confirmation:
+  - dependency_check
+  - input_check
+
+summary: |
+  当前任务已完成；下一任务仅在依赖、输入或既有授权失效时需要 Main 确认。
+
+recommended_main_action: authorize_next  # authorize_next | wait | revise_scope
+
+notification_status:
+  adapter_used: file
+  delivery_status: PENDING
+  payload_path: ""
+
+sent_at: ""

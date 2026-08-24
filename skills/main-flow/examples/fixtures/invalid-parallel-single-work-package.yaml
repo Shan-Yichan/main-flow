@@ -1,0 +1,52 @@
+spec_version: 1
+task_id: TASK-PARALLEL-INVALID-1
+work_package_id: WP-ONLY
+title: Invalid single-package parallel task
+objective: Reject parallel mode with fewer than two independent packages.
+main_session_id: main-test
+executor_id: worker-test
+risk_level: G1
+authorization_basis: Reversible project-scoped work.
+current_phase: implementation
+decision_policy: fast_lane
+ownership:
+  owner: worker-test
+  files:
+    - src/one.py
+shared_surfaces:
+  files: []
+  contracts: []
+external_effects:
+  push: false
+  merge: false
+  deploy: false
+  production: false
+model_recommendation:
+  capability: Standard
+  model: current-standard-coding-model
+  reasoning_effort: medium
+  reason: Isolated change.
+parallel_policy:
+  enabled: true
+  work_package_ids:
+    - WP-ONLY
+  shared_files: []
+  shared_contracts: []
+repository: ./example-repo
+branch: feat/test
+allowlist:
+  - src/one.py
+denylist: []
+acceptance_criteria:
+  - id: AC-1
+    description: Invalid parallel package is rejected.
+    verification: validator exits non-zero
+stop_conditions:
+  - contract_change
+  - schema_change
+  - architecture_change
+  - permission_or_security_change
+  - scope_expansion
+  - push_merge_deploy
+  - production_side_effect
+status: ASSIGNED

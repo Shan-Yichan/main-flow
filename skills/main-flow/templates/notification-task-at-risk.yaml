@@ -1,0 +1,34 @@
+event_type: TASK_AT_RISK
+notification_id: ""
+task_id: ""
+work_package_id: ""
+executor_id: ""
+executor_session_id: ""
+main_session_id: ""
+
+workspace_root: ""
+git_profile_selected: false
+repository: null
+worktree: null
+branch: null
+
+risk_type: ambiguous_acceptance  # ambiguous_acceptance | upstream_mismatch | compatibility | branch_drift | duplicate_work | cross_wp_impact | other
+risk_summary: |
+  风险是什么。
+
+evidence: |
+  支持判断的证据。
+
+mitigation_suggestions:
+  - ""
+
+can_continue: true
+
+recommended_main_action: assess  # assess | continue | add_validation | changes_requested | pause
+
+notification_status:
+  adapter_used: file
+  delivery_status: PENDING
+  payload_path: ""
+
+sent_at: ""

@@ -1,0 +1,96 @@
+spec_version: 1
+task_id: TASK-G1-PERM-001
+work_package_id: WP-G1-PERM
+title: Initialize one task-owned private config
+objective: Create one task-owned private config with owner-only permissions.
+main_session_id: main-test
+executor_id: worker-test
+executor_role: Worker
+risk_level: G1
+authorization_basis: User goal requires a local task-owned private config.
+authorization:
+  source: inherited_user_goal
+  scope: exact_task_owned_private_config
+  phase: implementation
+  external_effects:
+    - restrictive_permission_initialization
+  status: inherited_goal
+  revalidate_on:
+    - path_change
+    - mode_change
+current_phase: implementation
+decision_policy: fast_lane
+ownership:
+  owner: worker-test
+  files:
+    - config/private-config
+shared_surfaces:
+  files: []
+  contracts: []
+external_effects:
+  push: false
+  merge: false
+  deploy: false
+  production: false
+  external_send: false
+  important_asset_deletion: false
+  permission_change: true
+  global_environment_change: false
+restrictive_permission_changes:
+  task_owned_paths:
+    - config/private-config
+  allowed_modes:
+    - "600"
+  task_owned_only: true
+  restrictive_only: true
+runtime_capability:
+  required:
+    - task_owned_private_config_init
+  available:
+    - task_owned_private_config_init
+  selected_route: restrictive_project_local
+  allowed_fallbacks: []
+  capability_status: READY
+model_recommendation:
+  capability: Standard
+  model: current-standard-coding-model
+  reasoning_effort: medium
+  reason: One exact local path with owner-only permissions.
+parallel_policy:
+  enabled: false
+  work_package_ids:
+    - WP-G1-PERM
+  shared_files: []
+  shared_contracts: []
+repository: ./example-repo
+worktree: ./example-repo
+branch: feat/private-config
+base_branch: main
+scope: Initialize only config/private-config with mode 600.
+allowlist:
+  - config/private-config
+denylist:
+  - .env
+acceptance_criteria:
+  - id: AC-1
+    description: The task-owned private config has mode 600.
+    verification: Inspect the exact path mode without reading secret content.
+continuous_execution_scope:
+  enabled: true
+  tasks:
+    - TASK-G1-PERM-001
+  pause_on:
+    - runtime_capability_gap
+stop_conditions:
+  - contract_change
+  - schema_change
+  - architecture_change
+  - permission_or_security_change
+  - scope_expansion
+  - push_merge_deploy
+  - production_side_effect
+  - business_or_preference_decision
+  - important_asset_deletion
+  - global_environment_change
+  - external_send
+status: ASSIGNED

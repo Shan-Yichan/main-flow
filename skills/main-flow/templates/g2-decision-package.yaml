@@ -1,0 +1,33 @@
+# G2 Human Decision Required — Main 一次性提交给用户
+
+risk_level: G2
+decision_reason: |
+  为什么此动作不能在现有目标授权内继续。
+
+recommended_option: |
+  Main 推荐的方案及主要理由。
+
+alternative_options:
+  - "备选方案及关键取舍"
+
+recommended_model: ""
+recommended_effort: high
+
+current_progress: |
+  当前阶段、已完成范围和暂停位置。
+
+completed_validation: |
+  已完成的只读检查、测试或其他证据。
+
+next_action: |
+  用户作出一次决策后，Main 将执行的下一步。
+
+parallel_work_still_running: false
+
+# 用户只看到 3–6 个单行 scalar（每行 <=120 字符、总计 <=400 字符）。
+# 不得包含 machine Contract/JSON、raw SHA/digest 或字段赋值清单；上方十项保留为 Main-owned 完整决策记录。
+user_facing_request:
+  - "下一步：<需要用户决定的动作>（G2）。"
+  - "推荐：<推荐方案和一条关键理由>。"
+  - "批准后仅执行：<精确动作>；不执行：<重要排除项>。"
+  - "请回复：批准或拒绝。"

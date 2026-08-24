@@ -1,0 +1,95 @@
+# Execution State — Main 维护的项目级状态
+# 路径默认：<workspace>/.main-flow/execution-state.yaml
+
+state_root: .main-flow
+updated_at: ""
+
+main:
+  session_id: ""
+  agent_type: ""  # host-defined label
+  repository: null  # optional git-isolation profile
+  base_branch: null
+
+contract_path: null
+architecture_decisions_path: null
+
+work_packages:
+  - work_package_id: WP-001
+    title: ""
+    status: PLANNED
+    tasks:
+      - task_id: TASK-001
+        title: ""
+        status: PLANNED
+        risk_level: G1
+        current_phase: planning
+        authorization_basis: ""
+        authorization:
+          source: inherited_user_goal
+          scope: exact_work_package
+          phase: planning
+          external_effects: []
+          status: inherited_goal
+          revalidate_on: []
+        authorized_exact_action: null
+        restrictive_permission_changes: null
+        runtime_capability:
+          required: []
+          available: []
+          selected_route: restrictive_project_local
+          allowed_fallbacks: []
+          capability_status: CAPABILITY_ROUTING
+        continuous_execution_scope:
+          enabled: true
+          tasks:
+            - TASK-001
+        depends_on: []
+
+executors:
+  - executor_id: ""
+    executor_role: Worker  # Worker | Main | Integrator
+    agent_type: ""  # host-defined label
+    session_id: ""
+    work_package_id: ""
+    task_id: ""
+    workspace_root: ""
+    git_profile_selected: false
+    repository: null
+    worktree: null
+    branch: null
+    ownership: []
+    shared_surfaces: []
+    model_recommendation:
+      capability: Standard
+      model: ""
+      reasoning_effort: medium
+    status: ASSIGNED
+    last_notification_at: ""
+    last_notification_id: ""
+    notification_delivery_status: ""
+
+notifications_index: []
+#  - notification_id: ""
+#    task_id: ""
+#    event_type: TASK_COMPLETED
+#    path: .main-flow/notifications/2026-07-29-task-completed-TASK-001.yaml
+#    delivery_status: PENDING
+
+next_step_routing:
+  evaluated: false
+  continuation_status: null  # AUTO_STARTED | G2_DECISION_REQUIRED | WORKFLOW_COMPLETE | CAPABILITY_GAP
+  next_phase: null
+  next_action: null
+  next_risk_level: null
+  g0_preparation_status: null  # COMPLETED | NOT_REQUIRED | BLOCKED
+  continuation_evidence: null
+  user_decision_required: false
+  internal_decision_package_path: null
+  routed_at: null
+
+dashboard:
+  summary: ""
+  blocked_tasks: []
+  awaiting_main: []
+  ready_to_integrate: []
+  capability_gaps: []

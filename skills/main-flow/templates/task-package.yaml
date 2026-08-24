@@ -1,0 +1,219 @@
+# Task Package Template
+# Main 派发给 Executor 时使用。Git 字段仅在 git_profile_selected=true 时使用。
+
+spec_version: 1
+
+task_id: TASK-001
+work_package_id: WP-001
+title: ""
+
+objective: |
+  描述任务最终要实现什么，而不只是改哪些文件。
+
+main_session_id: ""
+executor_id: ""
+executor_session_id: ""
+executor_role: Worker  # Worker | Main | Integrator；authorized_exact_action 仅允许 Main / Integrator
+
+# Operating Policy（必填）
+risk_level: G1  # G0 | G1 | G2 | G3；G3 不得派发执行
+authorization_basis: |
+  用户目标对本任务范围的授权依据；受控 exact local FF 可为 G1，但不得把目标解释为 Push、其他 Merge、Deploy 或生产操作授权。
+authorization:
+  source: inherited_user_goal
+  scope: exact_work_package
+  phase: implementation
+  external_effects: []
+  status: inherited_goal  # inherited_goal | explicitly_authorized | exhausted | invalidated
+  revalidate_on:
+    - scope_change
+    - phase_change
+    - external_effect_change
+current_phase: implementation
+decision_policy: fast_lane  # observe | fast_lane | human_decision_required | authorized_exact_action | forbidden
+
+ownership:
+  owner: ""
+  files:
+    - ""
+
+shared_surfaces:
+  files: []
+  contracts: []
+
+external_effects:
+  push: false
+  merge: false
+  deploy: false
+  production: false
+  external_send: false
+  important_asset_deletion: false
+  permission_change: false  # G1 仅可配合 restrictive_permission_changes 表达 exact task-owned 600/700
+  global_environment_change: false
+
+# 仅当 G1 external_effects.permission_change=true 时必填。
+# restrictive_permission_changes:
+#   task_owned_paths:
+#     - config/private-config
+#   allowed_modes:
+#     - "600"  # 仅 600 / 700
+#   task_owned_only: true
+#   restrictive_only: true
+
+runtime_capability:
+  required:
+    - project_file_write
+    - local_validation
+  available:
+    - project_file_write
+    - local_validation
+  selected_route: restrictive_project_local
+  allowed_fallbacks: []
+  capability_status: READY  # READY | CAPABILITY_ROUTING | CAPABILITY_GAP | BLOCKED_RUNTIME_CAPABILITY
+
+model_recommendation:
+  capability: Standard  # Fast | Standard | Strong | Expert
+  model: ""             # 当前运行时可用的具体模型，不在长期 Policy 中冻结版本
+  reasoning_effort: medium
+  reason: ""
+
+parallel_policy:
+  enabled: false
+  work_package_ids:
+    - WP-001
+  shared_files: []
+  shared_contracts: []
+
+# 仅 G2 必填；不得拆成多个用户问题。
+# g2_decision_package:
+#   risk_level: G2
+#   decision_reason: ""
+#   recommended_option: ""
+#   alternative_options:
+#     - ""
+#   recommended_model: ""
+#   recommended_effort: high
+#   current_progress: ""
+#   completed_validation: ""
+#   next_action: ""
+#   parallel_work_still_running: false
+
+# G1 exact local FF（fast_lane + inherited_goal）或 G2 authorized_exact_action 时必填；不得派给 Worker。
+# authorized_exact_action:
+#   repository_root: /absolute/repository
+#   target_branch: main
+#   expected_base_sha: 0000000000000000000000000000000000000000
+#   source_sha: 1111111111111111111111111111111111111111
+#   reviewed_sha: 1111111111111111111111111111111111111111
+#   changed_paths:
+#     - src/example.py
+#   integration_mode: controlled_local_fast_forward
+#   local_only: true
+#   fetch: false
+#   pull: false
+#   push: false
+#   remote: false
+#   non_ff: false
+
+# Workspace / Git profile。无 Git 时保留 null 与 commit_policy.enabled=false。
+workspace_root: ""
+git_profile_selected: false
+
+# 单仓库 Git（与 repositories 二选一）
+repository: null
+worktree: null
+branch: null
+base_branch: null
+
+# 多仓库（可选，非空时以 repositories 为准）
+repositories: []
+#  - repository: ""
+#    worktree: ""
+#    branch: ""
+#    base_branch: ""
+#    allowed_scope:
+#      allowlist: []
+#      denylist: []
+
+scope: |
+  任务范围说明。
+
+allowlist:
+  - ""
+
+denylist:
+  - .env
+  - "**/secrets/**"
+
+inputs:
+  - type: document
+    path: ""
+    description: ""
+
+dependencies:
+  - task_id: ""
+    required_status: ACCEPTED
+
+acceptance_criteria:
+  - id: AC-1
+    description: ""
+    verification: ""
+
+required_validation:
+  tests: ""
+  lint: ""
+  typecheck: ""
+  build: ""
+  other: []
+
+commit_policy:
+  enabled: false  # git_profile_selected=true 时由 Main 改为 true
+  atomic: true
+  message_prefix: "feat"
+  require_commit: false
+  no_commit_reason_allowed: true
+
+notification_policy:
+  require_delivery: false
+  adapter_preference: auto  # auto | file | native | manual
+  retry_limit: 2
+
+continuous_execution_scope:
+  enabled: true
+  tasks:
+    - TASK-001
+  pause_on:
+    - contract_change
+    - schema_change
+    - architecture_change
+    - permission_or_security_change
+    - scope_expansion
+    - push_merge_deploy
+    - production_side_effect
+    - business_or_preference_decision
+    - important_asset_deletion
+    - global_environment_change
+    - external_send
+    - cross_work_package_dependency
+    - runtime_capability_gap
+
+stop_conditions:
+  - contract_change
+  - schema_change
+  - architecture_change
+  - permission_or_security_change
+  - scope_expansion
+  - push_merge_deploy
+  - production_side_effect
+  - business_or_preference_decision
+  - important_asset_deletion
+  - global_environment_change
+  - external_send
+  - allowlist_violation
+  - dependency_unmet
+  - cross_executor_conflict
+
+expected_outputs:
+  - ""
+
+status: ASSIGNED

@@ -1,0 +1,48 @@
+event_type: TASK_BLOCKED
+notification_id: ""
+task_id: ""
+work_package_id: ""
+executor_id: ""
+executor_session_id: ""
+main_session_id: ""
+
+workspace_root: ""
+git_profile_selected: false
+repository: null
+worktree: null
+branch: null
+
+blocker_type: missing_input  # missing_input | dependency | permission | environment | capability | contract_insufficient | other
+blocker_summary: |
+  一句话说明卡在哪里。
+
+blocker_details: |
+  详细上下文、已尝试步骤、错误输出摘要。
+
+runtime_capability:
+  required: []
+  available: []
+  selected_route: none
+  allowed_fallbacks: []
+  capability_status: CAPABILITY_GAP  # CAPABILITY_ROUTING | CAPABILITY_GAP | BLOCKED_RUNTIME_CAPABILITY
+
+needed_from_main:
+  - ""
+
+related_dependencies:
+  - task_id: ""
+    status: ""
+
+workspace_status:
+  clean: false
+  notes: ""
+
+recommended_main_action: provide_input  # provide_input | route_capability | reassign | wait_dependency | adjust_scope | cancel
+
+notification_status:
+  adapter_used: file
+  delivery_status: PENDING
+  payload_path: ""
+  retry_count: 0
+
+sent_at: ""

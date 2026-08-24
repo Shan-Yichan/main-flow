@@ -1,0 +1,91 @@
+spec_version: 1
+task_id: TASK-G2-001
+work_package_id: WP-G2
+title: Request one Contract decision
+objective: Verify a complete G2 decision package.
+main_session_id: main-test
+executor_id: worker-test
+risk_level: G2
+authorization_basis: Shared Contract is outside delegated Worker authority.
+authorization:
+  source: delegated_work_package
+  scope: analysis_only_for_shared_contract
+  phase: review_gate
+  external_effects:
+    - shared_contract_change
+  status: exhausted
+  revalidate_on:
+    - user_decision
+current_phase: review_gate
+decision_policy: human_decision_required
+ownership:
+  owner: worker-test
+  files: []
+shared_surfaces:
+  files: []
+  contracts:
+    - docs/contract.md
+external_effects:
+  push: false
+  merge: false
+  deploy: false
+  production: false
+  external_send: false
+  important_asset_deletion: false
+  permission_change: false
+  global_environment_change: false
+runtime_capability:
+  required:
+    - contract_read
+  available:
+    - contract_read
+  selected_route: read_only_decision_preparation
+  allowed_fallbacks: []
+  capability_status: READY
+model_recommendation:
+  capability: Expert
+  model: current-expert-model
+  reasoning_effort: high
+  reason: Shared Contract decision.
+parallel_policy:
+  enabled: false
+  work_package_ids:
+    - WP-G2
+  shared_files: []
+  shared_contracts:
+    - docs/contract.md
+g2_decision_package:
+  risk_level: G2
+  decision_reason: Shared Contract must be selected by the user.
+  recommended_option: Keep the existing Contract.
+  alternative_options:
+    - Approve a versioned Contract revision.
+  recommended_model: current-expert-model
+  recommended_effort: high
+  current_progress: Read-only analysis complete.
+  completed_validation: Existing Contract and consumers inspected.
+  next_action: Apply the selected option after explicit authorization.
+  parallel_work_still_running: false
+repository: ./example-repo
+branch: read-only
+allowlist:
+  - docs/analysis.md
+denylist:
+  - docs/contract.md
+acceptance_criteria:
+  - id: AC-1
+    description: One complete decision package is presented.
+    verification: Inspect all nine required fields.
+stop_conditions:
+  - contract_change
+  - schema_change
+  - architecture_change
+  - permission_or_security_change
+  - scope_expansion
+  - push_merge_deploy
+  - production_side_effect
+  - business_or_preference_decision
+  - important_asset_deletion
+  - global_environment_change
+  - external_send
+status: AWAITING_MAIN

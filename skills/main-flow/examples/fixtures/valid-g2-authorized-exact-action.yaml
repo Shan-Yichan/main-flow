@@ -1,0 +1,107 @@
+spec_version: 1
+task_id: TASK-G2-FF-001
+work_package_id: WP-G2-FF
+title: Accept one reviewed local fast-forward
+objective: Execute the exact already-authorized local fast-forward route.
+main_session_id: main-test
+executor_id: integrator-test
+executor_role: Integrator
+risk_level: G2
+authorization_basis: User explicitly authorized this exact repository, branch, and reviewed commit.
+authorization:
+  source: user_explicit_instruction
+  scope: exact_repository_target_branch_and_reviewed_commit
+  phase: local_integration
+  external_effects:
+    - local_merge
+  status: explicitly_authorized
+  revalidate_on:
+    - target_sha_change
+    - source_sha_change
+    - changed_paths_change
+current_phase: local_integration
+decision_policy: authorized_exact_action
+authorized_exact_action:
+  repository_root: /example-repo
+  target_branch: main
+  expected_base_sha: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  source_sha: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  reviewed_sha: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  changed_paths:
+    - src/example.py
+  integration_mode: controlled_local_fast_forward
+  local_only: true
+  fetch: false
+  pull: false
+  push: false
+  remote: false
+  non_ff: false
+ownership:
+  owner: integrator-test
+  files:
+    - src/example.py
+shared_surfaces:
+  files: []
+  contracts: []
+external_effects:
+  push: false
+  merge: true
+  deploy: false
+  production: false
+  external_send: false
+  important_asset_deletion: false
+  permission_change: false
+  global_environment_change: false
+runtime_capability:
+  required:
+    - controlled_local_fast_forward
+  available:
+    - controlled_local_fast_forward
+    - manifest_bound_check_accept
+  selected_route: manifest_bound_check_accept
+  allowed_fallbacks: []
+  capability_status: READY
+model_recommendation:
+  capability: Strong
+  model: current-strong-model
+  reasoning_effort: high
+  reason: Strict manifest-bound local integration requires exact-state review.
+parallel_policy:
+  enabled: false
+  work_package_ids:
+    - WP-G2-FF
+  shared_files: []
+  shared_contracts: []
+repository: /example-repo
+worktree: /example-repo
+branch: main
+base_branch: main
+scope: Execute one controlled local fast-forward after fresh tuple revalidation.
+allowlist:
+  - src/example.py
+denylist:
+  - remotes
+acceptance_criteria:
+  - id: AC-1
+    description: Exact authorized fast-forward is attempted only through the controlled route.
+    verification: Inspect typed check and accept results.
+continuous_execution_scope:
+  enabled: true
+  tasks:
+    - TASK-G2-FF-001
+  pause_on:
+    - authorization_invalidated
+    - runtime_capability_gap
+stop_conditions:
+  - contract_change
+  - schema_change
+  - architecture_change
+  - permission_or_security_change
+  - scope_expansion
+  - push_merge_deploy
+  - production_side_effect
+  - business_or_preference_decision
+  - important_asset_deletion
+  - global_environment_change
+  - external_send
+status: ASSIGNED

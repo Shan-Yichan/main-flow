@@ -1,0 +1,42 @@
+# Legacy pre-policy package. It is intentionally invalid after G0-G3 adoption.
+task_id: TASK-LEGACY-INVALID
+work_package_id: WP-LEGACY
+title: Legacy validation fixture
+objective: Verify packages without operating-policy fields are rejected.
+main_session_id: main-test
+executor_id: TEST-EXEC
+executor_session_id: sess-test
+repository: ./example-repo
+worktree: ./example-repo
+branch: feat/test
+base_branch: main  # fixture only; not a default
+scope: Test only
+allowlist:
+  - scripts/
+denylist:
+  - docs/contract/
+acceptance_criteria:
+  - id: AC-1
+    description: Validator rejects the legacy package.
+    verification: Validator exits non-zero.
+required_validation:
+  tests: ""
+  lint: ""
+  typecheck: ""
+  build: ""
+  other: []
+commit_policy:
+  atomic: true
+  require_commit: false
+notification_policy:
+  require_delivery: false
+  adapter_preference: file
+continuous_execution_scope:
+  enabled: false
+  tasks: []
+  pause_on: []
+stop_conditions:
+  - validation_failure
+expected_outputs:
+  - Non-zero exit from validator
+status: ASSIGNED

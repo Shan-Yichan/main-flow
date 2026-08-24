@@ -1,0 +1,85 @@
+event_type: TASK_COMPLETED
+notification_id: ""
+task_id: ""
+work_package_id: ""
+executor_id: ""
+executor_session_id: ""
+main_session_id: ""
+
+workspace_root: ""
+git_profile_selected: false
+repository: null
+worktree: null
+branch: null
+commit: null
+
+completed_scope: |
+  完成了什么。
+
+changed_files:
+  - ""
+
+validation:
+  tests:
+    command: ""
+    exit_code: 0
+    summary: ""
+  lint:
+    command: ""
+    exit_code: 0
+    summary: ""
+  typecheck:
+    command: ""
+    exit_code: null
+    summary: ""
+  build:
+    command: ""
+    exit_code: null
+    summary: ""
+  other: []
+
+acceptance_criteria_results:
+  - id: AC-1
+    met: true
+    evidence: ""
+
+boundary_status:
+  contract_changed: false
+  schema_changed: false
+  architecture_changed: false
+  permission_or_security_changed: false
+  global_environment_changed: false
+  important_asset_deleted: false
+  external_send_performed: false
+  business_or_preference_decision_made: false
+  scope_expanded: false
+  push_merge_deploy_performed: false
+  production_side_effect: false
+  other_work_packages_touched: false
+  unauthorized_phase_entered: false
+
+contract_changed: false
+architecture_changed: false
+
+dependencies_discovered:
+  - description: ""
+    blocks: false
+
+risks: []
+
+remaining_items: []
+
+workspace_status:
+  clean: true
+  unexpected_changes: []
+
+recommended_main_action: ACCEPTED  # ACCEPTED | CHANGES_REQUESTED | REJECTED | READY_TO_INTEGRATE | NEXT_TASK_AUTHORIZED
+
+notification_status:
+  adapter_used: file
+  delivery_status: PENDING
+  payload_path: ""
+  retry_count: 0
+  error: null
+
+sent_at: ""

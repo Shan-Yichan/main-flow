@@ -1,0 +1,64 @@
+spec_version: 1
+task_id: TASK-G2-INVALID
+work_package_id: WP-G2
+title: Decide a contract change
+objective: Verify incomplete G2 decision packets are rejected.
+main_session_id: main-test
+executor_id: worker-test
+risk_level: G2
+authorization_basis: Contract change is outside delegated Worker authority.
+current_phase: review_gate
+decision_policy: human_decision_required
+ownership:
+  owner: worker-test
+  files: []
+shared_surfaces:
+  files: []
+  contracts:
+    - docs/contract.md
+external_effects:
+  push: false
+  merge: false
+  deploy: false
+  production: false
+model_recommendation:
+  capability: Expert
+  model: current-expert-model
+  reasoning_effort: high
+  reason: Shared Contract decision.
+parallel_policy:
+  enabled: false
+  work_package_ids:
+    - WP-G2
+  shared_files: []
+  shared_contracts:
+    - docs/contract.md
+g2_decision_package:
+  risk_level: G1
+  decision_reason: Shared Contract must be selected by the user.
+  recommended_option: Keep the existing Contract.
+  recommended_model: current-expert-model
+  recommended_effort: extreme
+  current_progress: Analysis complete.
+  completed_validation: Read-only Contract review.
+  next_action: Wait for one user decision.
+repository: ./example-repo
+worktree: ./example-repo
+branch: feat/test
+allowlist:
+  - docs/analysis.md
+denylist:
+  - docs/contract.md
+acceptance_criteria:
+  - id: AC-1
+    description: Incomplete decision packet is rejected.
+    verification: validator exits non-zero
+stop_conditions:
+  - contract_change
+  - schema_change
+  - architecture_change
+  - permission_or_security_change
+  - scope_expansion
+  - push_merge_deploy
+  - production_side_effect
+status: ASSIGNED
